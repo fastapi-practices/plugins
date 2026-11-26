@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T02:58:39.532Z",
+  "generatedAt": "2026-11-26T12:56:53.664Z",
   "validTags": [
     "ai",
     "mcp",
@@ -820,7 +820,7 @@
       "source": "marked",
       "stats": {
         "stars": 0,
-        "forks": 0,
+        "forks": 1,
         "watchers": 0,
         "license": "MIT",
         "updatedAt": "2026-11-15T08:28:08Z",
