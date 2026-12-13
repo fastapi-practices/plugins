@@ -13,7 +13,9 @@
 pnpm collect:marketplace
 ```
 
-需要 `GITHUB_TOKEN` 环境变量。CI 由 `.github/workflows/collect-marketplace.yml` 每小时执行一次，并在插件清单变更后立即执行。
+需要 `GITHUB_TOKEN` 环境变量。[采集工作流](https://github.com/fastapi-practices/plugins/actions/workflows/collect-marketplace.yml) 计划在每小时第 11 分钟执行。插件清单、采集脚本或工作流变更时也会触发采集，支持手动运行。
+
+只有市场数据或收录状态变化时才会提交。`generatedAt` 记录市场数据上次更新的时间，最近一次采集时间和结果请查看工作流运行记录。
 
 ## 文件说明
 

@@ -6,13 +6,15 @@ on:
   schedule:
     # 每小时刷新一次统计数据
     # 使用非整点时刻，避开 GitHub 定时任务的调度高峰
-    - cron: '23 * * * *'
+    - cron: '11 * * * *'
   workflow_dispatch:
   push:
     branches:
       - master
-    # 仅在插件清单发生变化时重新采集，避免采集提交自身再次触发
+    # 清单或采集逻辑变更后立即执行，排除采集产物以免重复触发
     paths:
+      - '.github/workflows/collect-marketplace.yml'
+      - 'marketplace/*.ts'
       - 'plugins-data.json'
       - '.gitmodules'
 
@@ -31,9 +33,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-        with:
-          submodules: recursive
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -52,6 +51,7 @@ jobs:
       - name: Ensure plugins data
         run: |
           if [ ! -f plugins-data.json ]; then
+            git submodule update --init --recursive
             pnpm generate
           fi
 

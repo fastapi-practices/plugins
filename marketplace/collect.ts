@@ -9,6 +9,7 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isDeepStrictEqual } from 'node:util'
 import { parse as parseToml } from 'toml'
 import { GitHubClient, type CollectState } from './github.js'
 import {
@@ -115,9 +116,8 @@ function parsePluginToml(
   if (!/^\d+\.\d+\.\d+$/.test(version)) return null
 
   const validTags = loadRegistry().validTags
-  const tags = Array.isArray(plugin.tags)
-    ? [...new Set(plugin.tags.map((tag: unknown) => String(tag).toLowerCase()).filter((tag: string) => validTags.includes(tag)))]
-    : []
+  const rawTags: unknown[] = Array.isArray(plugin.tags) ? plugin.tags : []
+  const tags = [...new Set(rawTags.map(tag => String(tag).toLowerCase()).filter(tag => validTags.includes(tag)))]
 
   let icon = typeof plugin.icon === 'string' ? plugin.icon.trim() : ''
   // 相对路径的图标统一转为 raw 地址，避免浏览器端路径解析差异
@@ -211,7 +211,12 @@ async function discoverMarkedRepos(client: GitHubClient): Promise<Array<{ owner:
     marked.push({ owner, repo })
   }
 
-  return marked
+  // GitHub 的搜索顺序可能变化，保持收录结果顺序稳定
+  return marked.sort((a, b) => {
+    const left = repoKey(a.owner, a.repo)
+    const right = repoKey(b.owner, b.repo)
+    return left < right ? -1 : left > right ? 1 : 0
+  })
 }
 
 // 采集单个仓库的插件信息
@@ -325,13 +330,23 @@ async function main(): Promise<void> {
     })
   }
 
-  const output = {
-    generatedAt: new Date().toISOString(),
-    validTags: registry.validTags,
-    plugins,
+  const outputPath = path.join(BASE_DIR, OUTPUT_FILE)
+  const data = { validTags: registry.validTags, plugins }
+  let changed = true
+  if (fs.existsSync(outputPath)) {
+    try {
+      const { generatedAt, ...previous } = JSON.parse(fs.readFileSync(outputPath, 'utf-8')) ?? {}
+      changed = !Number.isFinite(Date.parse(generatedAt)) || !isDeepStrictEqual(previous, data)
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error
+      console.warn(`Invalid ${ OUTPUT_FILE }, regenerating`)
+    }
   }
 
-  fs.writeFileSync(path.join(BASE_DIR, OUTPUT_FILE), `${ JSON.stringify(output, null, 2) }\n`, 'utf-8')
+  if (changed) {
+    const output = { generatedAt: new Date().toISOString(), ...data }
+    fs.writeFileSync(outputPath, `${ JSON.stringify(output, null, 2) }\n`, 'utf-8')
+  }
   // 状态文件只保留上架时间，ETag 缓存按运行期临时使用，避免仓库体积膨胀
   fs.writeFileSync(
     path.join(BASE_DIR, STATE_FILE),
