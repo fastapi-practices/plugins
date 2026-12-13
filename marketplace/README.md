@@ -27,11 +27,11 @@ pnpm collect:marketplace
 ```jsonc
 {
   "generatedAt": "2026-11-14T08:00:00.000Z",
-  "validTags": ["ai", "mcp", "agent"],
+  "validTags": ["auth", "storage", "notification"],
   "plugins": [
     {
-      "plugin": { "summary": "AI", "version": "1.0.1", "description": "...", "author": "wu-clan", "tags": ["ai"] },
-      "git": { "path": "plugins/ai", "url": "https://github.com/fastapi-practices/ai.git", "branch": "master" },
+      "plugin": { "summary": "S3", "version": "0.0.4", "description": "...", "author": "wu-clan", "tags": ["storage"] },
+      "git": { "path": "plugins/s3", "url": "https://github.com/fastapi-practices/s3.git", "branch": "master" },
       // registry 为官方仓库收录，marked 为主题/标签收录
       "source": "registry",
       "stats": { "stars": 4, "forks": 2, "watchers": 1, "license": null, "updatedAt": "...", "listedAt": "..." }

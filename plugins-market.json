@@ -15,33 +15,6 @@
     {
       "plugin": {
         "icon": "https://wu-clan.github.io/picx-images-hosting/logo/fba.svg",
-        "summary": "AI",
-        "version": "1.0.1",
-        "description": "为系统提供基础 AI 文本对话能力，包含供应商、模型、默认模型、快捷短语和会话管理",
-        "author": "wu-clan",
-        "tags": [
-          "agent",
-          "ai"
-        ]
-      },
-      "git": {
-        "path": "plugins/ai",
-        "url": "https://github.com/fastapi-practices/ai.git",
-        "branch": "master"
-      },
-      "source": "registry",
-      "stats": {
-        "stars": 4,
-        "forks": 2,
-        "watchers": 1,
-        "license": null,
-        "updatedAt": "2026-11-11T08:43:51Z",
-        "listedAt": "2026-01-22T11:17:20Z"
-      }
-    },
-    {
-      "plugin": {
-        "icon": "https://wu-clan.github.io/picx-images-hosting/logo/fba.svg",
         "summary": "AI Buddy",
         "version": "0.2.0",
         "description": "为系统提供 Buddy 全量 AI 能力，由后端提供接口，前端后台管理，客户端在同一对话内切工作或编码",
@@ -144,32 +117,6 @@
         "license": null,
         "updatedAt": "2026-11-15T15:36:30Z",
         "listedAt": "2026-09-06T11:22:11Z"
-      }
-    },
-    {
-      "plugin": {
-        "summary": "AI UI",
-        "version": "1.0.0",
-        "description": "fba AI 插件的前端实现",
-        "author": "wu-clan",
-        "tags": [
-          "ai",
-          "agent"
-        ]
-      },
-      "git": {
-        "path": "plugins/ai-ui",
-        "url": "https://github.com/fastapi-practices/ai-ui.git",
-        "branch": "master"
-      },
-      "source": "registry",
-      "stats": {
-        "stars": 2,
-        "forks": 2,
-        "watchers": 0,
-        "license": null,
-        "updatedAt": "2026-09-06T13:58:29Z",
-        "listedAt": "2026-03-22T17:27:19Z"
       }
     },
     {

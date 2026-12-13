@@ -13,9 +13,6 @@
 [submodule "plugins/casbin_rbac"]
 	path = plugins/casbin_rbac
 	url = https://github.com/fastapi-practices/casbin_rbac.git
-[submodule "plugins/ai"]
-	path = plugins/ai
-	url = https://github.com/fastapi-practices/ai.git
 [submodule "plugins/oss"]
 	path = plugins/oss
 	url = https://github.com/fastapi-practices/oss.git
@@ -31,9 +28,6 @@
 [submodule "plugins/api_key_ui"]
 	path = plugins/api_key_ui
 	url = https://github.com/yzbf-lin/api_key_ui.git
-[submodule "plugins/ai-ui"]
-	path = plugins/ai-ui
-	url = https://github.com/fastapi-practices/ai-ui.git
 [submodule "plugins/workflow"]
 	path = plugins/workflow
 	url = https://github.com/eginner01/workflow.git

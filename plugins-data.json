@@ -14,24 +14,6 @@
     {
       "plugin": {
         "icon": "https://wu-clan.github.io/picx-images-hosting/logo/fba.svg",
-        "summary": "AI",
-        "version": "1.0.1",
-        "description": "为系统提供基础 AI 文本对话能力，包含供应商、模型、默认模型、快捷短语和会话管理",
-        "author": "wu-clan",
-        "tags": [
-          "agent",
-          "ai"
-        ]
-      },
-      "git": {
-        "path": "plugins/ai",
-        "url": "https://github.com/fastapi-practices/ai.git",
-        "branch": "master"
-      }
-    },
-    {
-      "plugin": {
-        "icon": "https://wu-clan.github.io/picx-images-hosting/logo/fba.svg",
         "summary": "AI Buddy",
         "version": "0.2.0",
         "description": "为系统提供 Buddy 全量 AI 能力，由后端提供接口，前端后台管理，客户端在同一对话内切工作或编码",
@@ -97,23 +79,6 @@
       "git": {
         "path": "plugins/ai-buddy-ui",
         "url": "https://github.com/fastapi-practices/ai-buddy-ui.git",
-        "branch": "master"
-      }
-    },
-    {
-      "plugin": {
-        "summary": "AI UI",
-        "version": "1.0.0",
-        "description": "fba AI 插件的前端实现",
-        "author": "wu-clan",
-        "tags": [
-          "ai",
-          "agent"
-        ]
-      },
-      "git": {
-        "path": "plugins/ai-ui",
-        "url": "https://github.com/fastapi-practices/ai-ui.git",
         "branch": "master"
       }
     },
