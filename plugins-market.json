@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:48:06.476Z",
+  "generatedAt": "2026-12-13T23:51:04.493Z",
   "validTags": [
     "ai",
     "mcp",
@@ -32,7 +32,7 @@
       },
       "source": "registry",
       "stats": {
-        "stars": 1,
+        "stars": 2,
         "forks": 1,
         "watchers": 0,
         "license": "AGPL-3.0",
